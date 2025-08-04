@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Farm Alert Monitor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      text-align: center;
+      padding-top: 40px;
+    }
+    h1 {
+      color: #333;
+    }
+    .status {
+      font-size: 20px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌾 Farm Environment Monitoring</h1>
+  <div class="status" id="gasStatus">Loading gas status...</div>
+  <div class="status" id="gasValue">Loading gas value...</div>
+  <div class="status" id="distance">Loading distance...</div>
+
+  <script>
+    const dbURL = "https://myproject-92dba-default-rtdb.firebaseio.com/environment.json";
+
+    async function fetchData() {
+      try {
+        const response = await fetch(dbURL);
+        const data = await response.json();
+
+        document.getElementById("gasStatus").innerText = "Gas Status: " + data.gas_status;
+        document.getElementById("gasValue").innerText = "Gas Value: " + data.gas_value;
+        document.getElementById("distance").innerText = "Distance: " + data.distance_cm + " cm";
+      } catch (err) {
+        console.error("Error fetching data:", err);
+      }
+    }
+
+    fetchData();
+    setInterval(fetchData, 5000);  // Refresh every 5 seconds
+  </script>
+</body>
+</html>
